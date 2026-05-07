@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sanket Kale — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --blue:      #1a56db;
+      --blue-dark: #1240a8;
+      --blue-lt:   #e8f0fe;
+      --accent:    #f59e0b;
+      --bg:        #f8faff;
+      --bg2:       #ffffff;
+      --text:      #1a202c;
+      --text-muted:#4a5568;
+      --border:    #e2e8f0;
+      --card-sh:   0 4px 24px rgba(26,86,219,.10);
+      --radius:    14px;
+      --nav-h:     68px;
+    }
+    [data-theme="dark"] {
+      --bg:        #0f1523;
+      --bg2:       #16213e;
+      --text:      #e2e8f0;
+      --text-muted:#94a3b8;
+      --border:    #1e3a5f;
+      --blue-lt:   #1e3a5f;
+      --card-sh:   0 4px 24px rgba(0,0,0,.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg); color: var(--text);
+      transition: background .3s, color .3s;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    section { padding: 80px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section-title { font-size: clamp(1.7rem, 4vw, 2.2rem); font-weight: 800; text-align: center; margin-bottom: 12px; }
+    .section-title span { color: var(--blue); }
+    .section-sub { text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 52px; }
+
+    /* ── Reveal animation ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      height: var(--nav-h); background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      transition: box-shadow .3s, background .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(26,86,219,.12); }
+    .nav-inner {
+      width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.3rem; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 6px; }
+    .nav-links a { padding: 7px 14px; border-radius: 8px; font-size: .88rem; font-weight: 600; color: var(--text-muted); transition: background .2s, color .2s; }
+    .nav-links a:hover { background: var(--blue-lt); color: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn-resume { padding: 8px 20px; background: var(--blue); color: #fff; border-radius: 8px; font-size: .88rem; font-weight: 700; transition: background .2s, transform .15s; }
+    .btn-resume:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .theme-toggle { background: var(--blue-lt); border: none; cursor: pointer; width: 36px; height: 36px; border-radius: 8px; font-size: 1rem; color: var(--blue); display: flex; align-items: center; justify-content: center; transition: background .2s; }
+    .theme-toggle:hover { background: var(--border); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; margin: 5px 0; transition: all .3s; }
+    .mobile-menu { display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 16px 24px; z-index: 998; flex-direction: column; gap: 8px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 12px 16px; border-radius: 8px; font-weight: 600; color: var(--text-muted); }
+    .mobile-menu a:hover { background: var(--blue-lt); color: var(--blue); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: var(--nav-h); background: var(--bg2);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 50px 50px; opacity: .4; pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--blue-lt); color: var(--blue); border-radius: 20px; padding: 6px 16px; font-size: .82rem; font-weight: 700; margin-bottom: 20px; border: 1px solid rgba(26,86,219,.2); }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--blue); border-radius: 50%; flex-shrink: 0; }
+    .hero-name { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .hero-name em { color: var(--blue); font-style: normal; }
+    .hero-title { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--text-muted); font-weight: 500; margin-bottom: 16px; }
+    .hero-tagline { font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { padding: 13px 28px; background: var(--blue); color: #fff; border-radius: 10px; font-weight: 700; font-size: .95rem; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 4px 14px rgba(26,86,219,.35); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,86,219,.45); }
+    .btn-outline { padding: 13px 28px; border: 2px solid var(--blue); color: var(--blue); border-radius: 10px; font-weight: 700; font-size: .95rem; background: transparent; transition: background .2s, color .2s, transform .15s; }
+    .btn-outline:hover { background: var(--blue); color: #fff; transform: translateY(-2px); }
+
+    /* Hero photo */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .photo-wrapper { position: relative; width: 400px; height: 400px; display: flex; align-items: center; justify-content: center; }
+    .photo-circle { width: 300px; height: 300px; border-radius: 50%; border: 4px solid var(--blue); box-shadow: 0 0 0 12px rgba(26,86,219,.08); overflow: hidden; background: var(--blue-lt); flex-shrink: 0; }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .photo-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Fira Code', monospace; font-size: .78rem; color: var(--blue); font-weight: 500; text-align: center; padding: 24px; line-height: 1.7; }
+    .chip { position: absolute; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; font-size: .78rem; font-weight: 700; color: var(--blue); box-shadow: var(--card-sh); white-space: nowrap; z-index: 2; }
+    .chip-1 { top: 16px; right: 4px; }
+    .chip-2 { bottom: 56px; right: 0px; }
+    .chip-3 { bottom: 16px; left: 4px; }
+    .chip-4 { top: 56px; left: 0px; }
+
+    /* ── About ── */
+    #about { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; font-size: 1rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; text-align: center; transition: transform .2s, box-shadow .2s; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--card-sh); }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--blue); }
+    .stat-label { font-size: .82rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── Skills ── */
+    #skills { background: var(--bg2); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .skill-cat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: box-shadow .2s, transform .2s; }
+    .skill-cat:hover { box-shadow: var(--card-sh); transform: translateY(-3px); }
+    .skill-cat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .skill-cat-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--blue-lt); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--blue); }
+    .skill-cat-title { font-size: 1rem; font-weight: 700; }
+    .skill-item { margin-bottom: 16px; }
+    .skill-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .skill-name { font-size: .88rem; font-weight: 600; }
+    .skill-pct { font-size: .82rem; color: var(--text-muted); }
+    .bar-track { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 4px; width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+    /* ── Projects ── */
+    #projects { background: var(--bg); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .project-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .3s; z-index: 1; }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { box-shadow: var(--card-sh); transform: translateY(-5px); }
+
+    /* Project image area */
+    .proj-img-wrap {
+      width: 100%; height: 180px; background: var(--blue-lt);
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .proj-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .project-card:hover .proj-img-wrap img { transform: scale(1.04); }
+    .proj-img-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; color: var(--blue);
+      font-size: .8rem; font-weight: 600; gap: 8px;
+    }
+    .proj-img-placeholder i { font-size: 2rem; opacity: .5; }
+    .proj-img-label {
+      position: absolute; bottom: 8px; right: 10px; background: rgba(26,86,219,.85);
+      color: #fff; font-size: .7rem; font-weight: 700; padding: 3px 10px; border-radius: 6px;
+    }
+
+    .proj-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .proj-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--blue-lt); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--blue); }
+    .proj-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .proj-type { font-size: .75rem; color: var(--blue); font-weight: 700; margin-bottom: 10px; background: var(--blue-lt); display: inline-block; padding: 2px 10px; border-radius: 5px; }
+    .proj-desc { font-size: .88rem; color: var(--text-muted); line-height: 1.7; flex: 1; margin-bottom: 18px; }
+    .proj-desc ul { padding-left: 16px; }
+    .proj-desc ul li { margin-bottom: 5px; }
+    .proj-stack { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { padding: 4px 12px; background: var(--blue-lt); color: var(--blue); border-radius: 6px; font-size: .75rem; font-weight: 700; border: 1px solid rgba(26,86,219,.2); }
+
+    /* ── Education ── */
+    #education { background: var(--bg2); }
+    .edu-timeline { max-width: 700px; margin: 0 auto; }
+    .edu-item { display: flex; gap: 24px; padding-bottom: 40px; position: relative; }
+    .edu-item::before { content: ''; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--border); }
+    .edu-item:last-child::before { display: none; }
+    .edu-dot { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .9rem; box-shadow: 0 0 0 6px rgba(26,86,219,.15); }
+    .edu-body { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; flex: 1; }
+    .edu-year { font-size: .78rem; color: var(--blue); font-weight: 700; background: var(--blue-lt); display: inline-block; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .edu-degree { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+    .edu-inst { font-size: .9rem; color: var(--text-muted); }
+
+    /* ── Certifications ── */
+    #certifications { background: var(--bg); }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    /* Make cert card clickable */
+    .cert-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; align-items: flex-start; gap: 16px;
+      transition: box-shadow .2s, transform .2s;
+      cursor: pointer; /* clickable to open certificate image */
+    }
+    .cert-card:hover { box-shadow: var(--card-sh); transform: translateY(-3px); }
+    .cert-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--blue-lt); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--blue); }
+    .cert-title { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+    .cert-issuer { font-size: .82rem; color: var(--text-muted); margin-bottom: 10px; }
+    .cert-badge { font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 5px; }
+    .cert-badge.earned { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .cert-view-hint { font-size: .72rem; color: var(--blue); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+
+    /* ── Resume Section ── */
+    #resume { background: var(--bg2); }
+    .resume-wrapper {
+      max-width: 700px; margin: 0 auto;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 40px;
+      text-align: center;
+    }
+    .resume-icon { font-size: 3rem; color: var(--blue); margin-bottom: 16px; }
+    .resume-wrapper h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 10px; }
+    .resume-wrapper p { color: var(--text-muted); font-size: .95rem; line-height: 1.7; margin-bottom: 28px; }
+    .resume-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    /* Inline resume preview */
+    .resume-embed {
+      margin-top: 32px; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: none;
+    }
+    .resume-embed.open { display: block; }
+    .resume-embed iframe { width: 100%; height: 600px; border: none; }
+    /* If no PDF, show a text resume */
+    .resume-text-preview {
+      text-align: left; padding: 32px; background: var(--bg2);
+      border: 1px solid var(--border); border-radius: var(--radius); margin-top: 28px;
+      display: none;
+    }
+    .resume-text-preview.open { display: block; }
+    .resume-section { margin-bottom: 24px; }
+    .resume-section h4 { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); border-bottom: 2px solid var(--blue-lt); padding-bottom: 6px; margin-bottom: 12px; }
+    .resume-section p, .resume-section li { font-size: .88rem; color: var(--text-muted); line-height: 1.7; }
+    .resume-section ul { padding-left: 16px; }
+    .resume-name-header { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+    .resume-contact-line { font-size: .85rem; color: var(--text-muted); margin-bottom: 20px; }
+
+    /* ── Contact ── */
+    #contact { background: var(--bg); }
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact-info h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; }
+    .contact-info > p { color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); transition: box-shadow .2s, transform .2s; }
+    .contact-link:hover { box-shadow: var(--card-sh); transform: translateX(4px); }
+    .contact-link-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-lt); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--blue); flex-shrink: 0; }
+    .contact-link-label { font-size: .78rem; color: var(--text-muted); font-weight: 600; }
+    .contact-link-val { font-size: .9rem; font-weight: 700; }
+    .contact-form { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 7px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 11px 16px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-family: inherit; font-size: .9rem; outline: none; transition: border .2s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--blue); }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .btn-send { width: 100%; padding: 13px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: .95rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: background .2s, transform .15s; }
+    .btn-send:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* ── Footer ── */
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 32px 0; }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .footer-logo { font-size: 1.2rem; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-size: .88rem; color: var(--text-muted); font-weight: 600; transition: color .2s; }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-copy { font-size: .82rem; color: var(--text-muted); }
+
+    /* ── Certificate Image Modal ── */
+    .cert-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.75); align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .cert-modal-overlay.open { display: flex; }
+    .cert-modal-box {
+      background: var(--bg2); border-radius: var(--radius);
+      max-width: 700px; width: 100%; padding: 24px; position: relative;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .cert-modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--blue-lt); border: none; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 8px; font-size: 1rem;
+      color: var(--blue); display: flex; align-items: center; justify-content: center;
+    }
+    .cert-modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    .cert-modal-issuer { font-size: .85rem; color: var(--text-muted); margin-bottom: 20px; }
+    .cert-modal-img-wrap {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      min-height: 300px;
+    }
+    .cert-modal-img-wrap img { width: 100%; display: block; }
+    .cert-modal-placeholder {
+      text-align: center; padding: 40px; color: var(--text-muted);
+    }
+    .cert-modal-placeholder i { font-size: 3rem; color: var(--blue); opacity: .4; margin-bottom: 12px; }
+    .cert-modal-placeholder p { font-size: .9rem; margin-bottom: 8px; }
+    .cert-modal-placeholder small { font-size: .78rem; font-family: 'Fira Code', monospace; background: var(--blue-lt); color: var(--blue); padding: 4px 10px; border-radius: 6px; display: inline-block; }
+    /* Project modal */
+    .proj-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.75); align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .proj-modal-overlay.open { display: flex; }
+    .proj-modal-box {
+      background: var(--bg2); border-radius: var(--radius);
+      max-width: 800px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .proj-modal-close {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(0,0,0,.4); border: none; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 8px; font-size: 1.1rem;
+      color: #fff; display: flex; align-items: center; justify-content: center; z-index: 1;
+    }
+    .proj-modal-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+    .proj-modal-img-placeholder {
+      width: 100%; height: 240px; background: var(--blue-lt); border-radius: var(--radius) var(--radius) 0 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--blue); gap: 8px;
+    }
+    .proj-modal-img-placeholder i { font-size: 3rem; opacity: .4; }
+    .proj-modal-body { padding: 28px; }
+    .proj-modal-body h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .proj-modal-body .proj-type { margin-bottom: 16px; }
+    .proj-modal-body p, .proj-modal-body li { font-size: .9rem; color: var(--text-muted); line-height: 1.7; }
+    .proj-modal-body ul { padding-left: 18px; margin-bottom: 16px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="logo">Sanket Kale</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certs</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="#resume" class="btn-resume"><i class="fa-solid fa-file-lines" style="margin-right:6px;"></i>Resume</a>
+        <button class="theme-toggle" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#skills" onclick="closeMobile()">Skills</a>
+    <a href="#projects" onclick="closeMobile()">Projects</a>
+    <a href="#certifications" onclick="closeMobile()">Certifications</a>
+    <a href="#resume" onclick="closeMobile()">Resume</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge"><div class="dot"></div>Open to Internships &amp; Collaborations</div>
+          <h1 class="hero-name">Hi, I'm <em>Sanket Kale</em></h1>
+          <p class="hero-title">Aspiring Software Engineer & CS Student</p>
+          <p class="hero-tagline">Building impactful software with clean code and strong fundamentals. Passionate about DSA, development, and turning ideas into reality.</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-outline">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="photo-wrapper">
+            <div class="photo-circle">
+              <!--
+                ══════════════════════════════════════════
+                REPLACE this div with your photo:
+                <img src="circle_profile.png" alt="Sanket Kale">
+                Put the image in the same folder as this file.
+                ══════════════════════════════════════════
+              -->
+              <img src="circle_profile.png" alt="Sanket Kale">
+            </div>
+            <div class="chip chip-1"><i class="fa-solid fa-code" style="margin-right:5px;"></i>DSA</div>
+            <div class="chip chip-2"><i class="fa-brands fa-python" style="margin-right:5px;"></i>Python</div>
+            <div class="chip chip-3"><i class="fa-solid fa-layer-group" style="margin-right:5px;"></i>C++</div>
+            <div class="chip chip-4"><i class="fa-brands fa-linux" style="margin-right:5px;"></i>Linux</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About <span>Me</span></h2>
+      <p class="section-sub reveal">A little bit about who I am</p>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>I'm <strong>Sanket Kale</strong>, a dedicated B.Tech Computer Science Engineering student at <strong>MIT Academy of Engineering, Alandi, Pune</strong>. I have a genuine passion for software development and a deep curiosity for exploring new technologies.</p>
+          <p>My work spans from Linux shell scripting and systems programming to IoT hardware prototyping and drone control systems. I love building things that solve real-world problems — especially in agriculture and automation.</p>
+          <p>With a continuous-learning mindset, I keep myself updated with industry trends and sharpen my skills through certifications, projects, and hands-on experimentation.</p>
+          <div style="margin-top:28px;">
+            <a href="#resume" class="btn-primary"><i class="fa-solid fa-file-lines" style="margin-right:8px;"></i>View Resume</a>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Real-World Projects</div></div>
+          <div class="stat-card"><div class="stat-num">IoT</div><div class="stat-label">Hardware &amp; Sensors</div></div>
+          <div class="stat-card"><div class="stat-num">MIT</div><div class="stat-label">Academy of Engg, Alandi</div></div>
+          <div class="stat-card"><div class="stat-num">SWE</div><div class="stat-label">Career Goal</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">Technical <span>Skills</span></h2>
+      <p class="section-sub reveal">What I work with</p>
+      <div class="skills-grid">
+        <div class="skill-cat reveal">
+          <div class="skill-cat-header"><div class="skill-cat-icon"><i class="fa-solid fa-terminal"></i></div><div class="skill-cat-title">Programming Languages</div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">C</span><span class="skill-pct">75%</span></div><div class="bar-track"><div class="bar-fill" data-width="75"></div></div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">C++</span><span class="skill-pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-width="80"></div></div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">Python</span><span class="skill-pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-width="70"></div></div></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="skill-cat-header"><div class="skill-cat-icon"><i class="fa-solid fa-sitemap"></i></div><div class="skill-cat-title">Data Structures &amp; Algorithms</div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">Arrays &amp; Strings</span><span class="skill-pct">85%</span></div><div class="bar-track"><div class="bar-fill" data-width="85"></div></div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">Linked Lists / Trees</span><span class="skill-pct">75%</span></div><div class="bar-track"><div class="bar-fill" data-width="75"></div></div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">Sorting &amp; Searching</span><span class="skill-pct">80%</span></div><div class="bar-track"><div class="bar-fill" data-width="80"></div></div></div>
+        </div>
+        <div class="skill-cat reveal">
+          <div class="skill-cat-header"><div class="skill-cat-icon"><i class="fa-solid fa-microchip"></i></div><div class="skill-cat-title">Systems &amp; IoT</div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">Linux / Shell Scripting</span><span class="skill-pct">75%</span></div><div class="bar-track"><div class="bar-fill" data-width="75"></div></div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">ESP32 / Arduino</span><span class="skill-pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-width="70"></div></div></div>
+          <div class="skill-item"><div class="skill-row"><span class="skill-name">IoT Sensors &amp; Hardware</span><span class="skill-pct">70%</span></div><div class="bar-track"><div class="bar-fill" data-width="70"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">My <span>Projects</span></h2>
+      <p class="section-sub reveal">Things I've built — real-world problems, real solutions</p>
+      <div class="projects-grid">
+
+        <!-- Project 1: Linux Library -->
+        <div class="project-card reveal">
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fa-brands fa-linux"></i></div>
+            </div>
+            <div class="proj-title">Linux Library Management System</div>
+            <div class="proj-type">Linux / Systems Project</div>
+            <div class="proj-desc">
+              <ul>
+                <li>Developed a command-line system to manage library records using Linux file handling and shell scripting.</li>
+                <li>Supports adding, searching, updating, and deleting records via a shell-based interface.</li>
+              </ul>
+            </div>
+            <div class="proj-stack"><span class="tag">Linux</span><span class="tag">Shell Script</span><span class="tag">File I/O</span></div>
+          </div>
+        </div>
+
+        <!-- Project 2: Agrispear IoT -->
+        <div class="project-card reveal">
+          
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fa-solid fa-seedling"></i></div>
+            </div>
+            <div class="proj-title">Agrispear Innovation — IoT Freshness Monitor</div>
+            <div class="proj-type">Hardware / IoT Project</div>
+            <div class="proj-desc">
+              <ul>
+                <li>Engineered a sensor-based device to monitor real-time freshness and humidity of stored vegetables and onions.</li>
+                <li>Addressed post-harvest agricultural loss, aligning with UN SDG 13 (Climate Action).</li>
+                <li>Integrated IoT hardware sensors with automated data monitoring pipeline for continuous readings.</li>
+                <li>Designed scalable architecture for small-scale and commercial cold-storage environments.</li>
+              </ul>
+            </div>
+            <div class="proj-stack"><span class="tag">IoT</span><span class="tag">Sensors</span><span class="tag">ESP32</span><span class="tag">Agriculture</span></div>
+          </div>
+        </div>
+
+        <!-- Project 3: Drone Garbage -->
+        <div class="project-card reveal">
+          <div class="proj-body">
+            <div class="proj-top">
+              <div class="proj-icon"><i class="fa-solid fa-helicopter"></i></div>
+            </div>
+            <div class="proj-title">ESP32-Based Drone Garbage Collection System</div>
+            <div class="proj-type">Hardware / Embedded Systems</div>
+            <div class="proj-desc">
+              <ul>
+                <li>Developed a prototype drone attachment for collecting floating garbage using an ESP32-controlled motorized net mechanism.</li>
+                <li>Implemented motor control using L298N driver and limit switches for safe automated vertical movement.</li>
+              </ul>
+            </div>
+            <div class="proj-stack"><span class="tag">ESP32</span><span class="tag">L298N</span><span class="tag">Motor Control</span><span class="tag">Embedded C</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title reveal">My <span>Education</span></h2>
+      <p class="section-sub reveal">Academic background</p>
+      <div class="edu-timeline">
+        <div class="edu-item reveal">
+          <div class="edu-dot"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="edu-body"><span class="edu-year">2023 – 2027 (Expected)</span><div class="edu-degree">B.Tech — Computer Science Engineering</div><div class="edu-inst">MIT Academy of Engineering, Alandi, Pune</div></div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-dot"><i class="fa-solid fa-school"></i></div>
+          <div class="edu-body"><span class="edu-year">Until 2023</span><div class="edu-degree">Higher Secondary (12th) — Science</div><div class="edu-inst">Update with your school name</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container">
+      <h2 class="section-title reveal">Certifications &amp; <span>Achievements</span></h2>
+      <p class="section-sub reveal">Click any certificate to view it</p>
+      <div class="cert-grid">
+
+        <!-- Cert 1: Cisco Python -->
+        <div class="cert-card reveal" onclick="openCertModal('cisco')">
+          <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
+          <div>
+            <div class="cert-title">Python Certification</div>
+            <div class="cert-issuer">Cisco — Networking Academy</div>
+            <span class="cert-badge earned">✓ Earned</span>
+            <div class="cert-view-hint"><i class="fa-solid fa-image"></i> Click to view certificate</div>
+          </div>
+        </div>
+
+        <!-- Cert 2: IBM -->
+        <div class="cert-card reveal" onclick="openCertModal('ibm')">
+          <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <div class="cert-title">IBM Certification</div>
+            <div class="cert-issuer">IBM</div>
+            <span class="cert-badge earned">✓ Earned</span>
+            <div class="cert-view-hint"><i class="fa-solid fa-image"></i> Click to view certificate</div>
+          </div>
+        </div>
+
+        <!-- Cert 3: TechSprint -->
+        <div class="cert-card reveal" onclick="openCertModal('techsprint')">
+          <div class="cert-icon"><i class="fa-solid fa-medal"></i></div>
+          <div>
+            <div class="cert-title">TechSprint Certificate</div>
+            <div class="cert-issuer">TechSprint Event</div>
+            <span class="cert-badge earned">✓ Earned</span>
+            <div class="cert-view-hint"><i class="fa-solid fa-image"></i>Click to view certificate</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="container">
+      <h2 class="section-title reveal">My <span>Resume</span></h2>
+      <p class="section-sub reveal">Download or view my full resume</p>
+      <div class="resume-wrapper reveal">
+        <div class="resume-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <h3>Sanket Kale — Resume</h3>
+        <p>My resume covers my education, technical skills, projects, and certifications. Download it or view the inline summary below.</p>
+        <div class="resume-actions">
+          <!--
+            ══════════════════════════════════════════
+            TO LINK YOUR ACTUAL RESUME PDF:
+            1. Put your PDF file in the same folder as this HTML file.
+            2. Change href="#" below to href="sanket_resume.pdf"
+            3. The download attribute will auto-download it with that name.
+            ══════════════════════════════════════════
+          -->
+          <a href="resume.pdf" download="Sanket_Kale_Resume.pdf" class="btn-primary">
+            <i class="fa-solid fa-download" style="margin-right:8px;"></i>Download PDF
+          </a>
+          <button class="btn-outline" onclick="toggleResume()">
+            <i class="fa-solid fa-eye" style="margin-right:8px;"></i>View Inline
+          </button>
+        </div>
+
+        <!-- Inline Resume Preview — text version -->
+        <div class="resume-text-preview" id="resumePreview">
+          <div class="resume-name-header">Sanket Kale</div>
+          <div class="resume-contact-line">
+            📧 your.email@example.com &nbsp;|&nbsp;
+            🔗 <a href="https://github.com/sanket0017" target="_blank" style="color:var(--blue);">github.com/sanket0017</a> &nbsp;|&nbsp;
+            🔗 <a href="https://linkedin.com/in/sanket-kale" target="_blank" style="color:var(--blue);">linkedin.com/in/sanket-kale</a>
+          </div>
+
+          <div class="resume-section">
+            <h4>Education</h4>
+            <p><strong>B.Tech — Computer Science Engineering</strong> | MIT Academy of Engineering, Alandi, Pune | 2023 – 2027 (Expected)</p>
+          </div>
+
+          <div class="resume-section">
+            <h4>Technical Skills</h4>
+            <p><strong>Languages:</strong> C, C++, Python</p>
+            <p><strong>Systems &amp; Hardware:</strong> Linux, Shell Scripting, ESP32, Arduino, IoT Sensors, L298N Motor Driver</p>
+            <p><strong>CS Fundamentals:</strong> Data Structures, Algorithms, File I/O</p>
+          </div>
+
+          <div class="resume-section">
+            <h4>Projects</h4>
+            <ul>
+              <li><strong>Linux Library Management System</strong> — Command-line library record manager using Linux file handling and shell scripting.</li>
+              <li><strong>Agrispear Innovation — IoT Freshness Monitoring Device</strong> — Sensor-based device for real-time freshness/humidity monitoring of stored vegetables. Aligns with UN SDG 13. Scalable for commercial cold-storage.</li>
+              <li><strong>ESP32-Based Drone Garbage Collection System</strong> — Prototype drone attachment using ESP32 with L298N motor driver and limit switches for automated garbage collection.</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h4>Certifications</h4>
+            <ul>
+              <li>Python Certification — Cisco Networking Academy</li>
+              <li>IBM Certification — IBM</li>
+              <li>TechSprint Certificate</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h4>Education Details</h4>
+            <p>B.Tech CSE, MIT Academy of Engineering, Alandi, Pune (2023–2027 Expected)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">Get In <span>Touch</span></h2>
+      <p class="section-sub reveal">I'm open to internships, collaborations, and conversations</p>
+      <div class="contact-wrapper">
+        <div class="contact-info reveal">
+          <h3>Let's Connect!</h3>
+          <p>Feel free to reach out — whether it's an internship opportunity, a project idea, or just a tech chat. Always happy to connect.</p>
+          <div class="contact-links">
+            <a href="mailto:your.email@example.com" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-link-text"><div class="contact-link-label">Email</div><div class="contact-link-val">your.email@example.com</div></div>
+            </a>
+            <a href="https://github.com/sanket0017" target="_blank" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-brands fa-github"></i></div>
+              <div class="contact-link-text"><div class="contact-link-label">GitHub</div><div class="contact-link-val">github.com/sanket0017</div></div>
+            </a>
+            <a href="https://linkedin.com/in/sanket-kale" target="_blank" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div class="contact-link-text"><div class="contact-link-label">LinkedIn</div><div class="contact-link-val">linkedin.com/in/sanket-kale</div></div>
+            </a>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="contact-form">
+            <div class="form-group"><label for="cf-name">Your Name</label><input type="text" id="cf-name" placeholder="Ravi Sharma"/></div>
+            <div class="form-group"><label for="cf-email">Email Address</label><input type="email" id="cf-email" placeholder="ravi@example.com"/></div>
+            <div class="form-group"><label for="cf-subject">Subject</label><input type="text" id="cf-subject" placeholder="Internship Opportunity"/></div>
+            <div class="form-group"><label for="cf-msg">Message</label><textarea id="cf-msg" placeholder="Hi Sanket, I'd love to connect about..."></textarea></div>
+            <button class="btn-send" onclick="handleForm()"><i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Sanket Kale</div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Certs</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-copy">&copy; 2025 Sanket Kale. Built with HTML, CSS &amp; JS.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       CERTIFICATE MODAL
+       To add your certificate image:
+       1. Put the image file in the same folder.
+       2. Find the cert you want in the certData object below (in the script).
+       3. Change img: '' to img: 'cisco_cert.jpg' (or whatever the filename is).
+  ══════════════════════════════════════════ -->
+  <div class="cert-modal-overlay" id="certModal" onclick="closeCertModal(event)">
+    <div class="cert-modal-box">
+      <button class="cert-modal-close" onclick="closeCertModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="cert-modal-title" id="certModalTitle"></div>
+      <div class="cert-modal-issuer" id="certModalIssuer"></div>
+      <div class="cert-modal-img-wrap" id="certModalImgWrap"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PROJECT MODAL
+       To add your project photo:
+       1. Put the image file in the same folder.
+       2. Find the project in projData below.
+       3. Change img: '' to img: 'linux_library.jpg'.
+  ══════════════════════════════════════════ -->
+  <div class="proj-modal-overlay" id="projModal" onclick="closeProjModal(event)">
+    <div class="proj-modal-box">
+      <button class="proj-modal-close" onclick="closeProjModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div id="projModalImg"></div>
+      <div class="proj-modal-body">
+        <h3 id="projModalTitle"></h3>
+        <div class="proj-type" id="projModalType"></div>
+        <div id="projModalDesc"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Navbar scroll effect ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ── Dark / Light mode toggle ──
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      document.body.setAttribute('data-theme', isDark ? '' : 'dark');
+      themeBtn.innerHTML = isDark ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    });
+
+    // ── Mobile menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // ── Scroll reveal animation ──
+    // When an element with class "reveal" enters the viewport, add "visible" to show it.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // Also animate skill bars inside this element
+          e.target.querySelectorAll('.bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Contact form ──
+    function handleForm() {
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      if (!name || !email) { alert('Please fill in your name and email.'); return; }
+      alert('Thanks, ' + name + '! Your message has been noted.');
+    }
+
+    // ── Resume inline toggle ──
+    // Clicking "View Inline" shows/hides the text resume.
+    function toggleResume() {
+      const preview = document.getElementById('resumePreview');
+      preview.classList.toggle('open');
+    }
+
+    // ══════════════════════════════════════════
+    // CERTIFICATE DATA
+    // Add your certificate image filenames here.
+    // img: '' means no image yet — a placeholder will show.
+    // Example: img: 'cisco_cert.jpg'
+    // ══════════════════════════════════════════
+    const certData = {
+      cisco: {
+        title: 'Python Certification',
+        issuer: 'Cisco Networking Academy',
+        img: 'WhatsApp Image 2026-05-07 at 3.13.56 PM.jpeg'   // ← Replace with: 'cisco_cert.jpg'
+      },
+      ibm: {
+        title: 'IBM Certification',
+        issuer: 'IBM',
+        img: 'WhatsApp Image 2026-05-07 at 3.13.56 PM.jpeg'   // ← Replace with: 'ibm_cert.jpg'
+      },
+      techsprint: {
+        title: 'TechSprint Certificate',
+        issuer: 'TechSprint Event',
+        img: 'WhatsApp Image 2026-05-07 at 3.23.39 PM.jpeg'   // ← Replace with: 'techsprint_cert.jpg'
+      }
+    };
+
+    // Opens the certificate modal and shows the image (or placeholder)
+    function openCertModal(key) {
+      const data = certData[key];
+      if (!data) return;
+      document.getElementById('certModalTitle').textContent = data.title;
+      document.getElementById('certModalIssuer').textContent = data.issuer;
+      const imgWrap = document.getElementById('certModalImgWrap');
+      if (data.img) {
+        imgWrap.innerHTML = '<img src="' + data.img + '" alt="' + data.title + '">';
+      } else {
+        imgWrap.innerHTML = `
+          <div class="cert-modal-placeholder">
+            <i class="fa-solid fa-image"></i>
+            <p>Certificate image not added yet.</p>
+            <small>${key}_cert.jpg</small>
+            <p style="margin-top:12px;font-size:.82rem;">To add it: put your image file in the same folder,<br>then update <code>certData.${key}.img</code> in the script.</p>
+          </div>`;
+      }
+      document.getElementById('certModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Closes the certificate modal
+    function closeCertModal(event) {
+      if (event && event.target !== document.getElementById('certModal')) return;
+      document.getElementById('certModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ══════════════════════════════════════════
+    // PROJECT DATA
+    // Add your project image filenames here.
+    // img: '' means no image — a placeholder shows.
+    // Example: img: 'linux_library.jpg'
+    // ══════════════════════════════════════════
+    const projData = {
+      linux: {
+        title: 'Linux Library Management System',
+        type: 'Linux / Systems Project',
+        img: '',  // ← Replace with: 'linux_library.jpg'
+        desc: `<ul>
+          <li>Developed a command-line system to manage library records using Linux file handling and shell scripting.</li>
+          <li>Supports adding, searching, updating, and deleting records via a shell-based interface.</li>
+        </ul>`
+      },
+      agri: {
+        title: 'Agrispear Innovation — IoT Freshness Monitoring Device',
+        type: 'Hardware / IoT Project',
+        img: '',  // ← Replace with: 'agrispear.jpg'
+        desc: `<ul>
+          <li>Engineered a sensor-based device to monitor real-time freshness and humidity of stored vegetables and onions.</li>
+          <li>Addressed post-harvest agricultural loss, aligning with UN SDG 13 (Climate Action).</li>
+          <li>Integrated IoT hardware sensors with automated data monitoring pipeline for continuous readings.</li>
+          <li>Designed scalable architecture for small-scale and commercial cold-storage environments.</li>
+        </ul>`
+      },
+      drone: {
+        title: 'ESP32-Based Drone Garbage Collection System',
+        type: 'Hardware / Embedded Systems',
+        img: '',  // ← Replace with: 'drone.jpg'
+        desc: `<ul>
+          <li>Developed a prototype drone attachment for collecting floating garbage using an ESP32-controlled motorized net mechanism.</li>
+          <li>Implemented motor control using L298N driver and limit switches for safe automated vertical movement.</li>
+        </ul>`
+      }
+    };
+
+    // Opens the project image modal
+    function openProjModal(key) {
+      const data = projData[key];
+      if (!data) return;
+      document.getElementById('projModalTitle').textContent = data.title;
+      document.getElementById('projModalType').textContent = data.type;
+      document.getElementById('projModalDesc').innerHTML = data.desc;
+      const imgEl = document.getElementById('projModalImg');
+      if (data.img) {
+        imgEl.innerHTML = '<img class="proj-modal-img" src="' + data.img + '" alt="' + data.title + '">';
+      } else {
+        imgEl.innerHTML = `
+          <div class="proj-modal-img-placeholder">
+            <i class="fa-solid fa-image"></i>
+            <span style="font-size:.85rem;">No project photo added yet</span>
+            <small style="font-size:.75rem;font-family:'Fira Code';">${key}.jpg → update projData.${key}.img</small>
+          </div>`;
+      }
+      document.getElementById('projModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Closes the project modal
+    function closeProjModal(event) {
+      if (event && event.target !== document.getElementById('projModal')) return;
+      document.getElementById('projModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+
+</body>
+</html>
